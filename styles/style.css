@@ -1,5 +1,14 @@
-/* #website-title {
 
+/* ============================================================
+   108IGHT — MAIN STYLESHEET
+============================================================ */
+
+/* ============================================================
+   ORIGINAL COMMENTED-OUT STYLES
+============================================================ */
+
+/*
+#website-title {
     font-weight: 900px;
     font-size: 100px;
     color: red;
@@ -7,70 +16,58 @@
     top: -50px;
     right: 20px;
     z-index: 1000;
-} */
-/* @font-face {
+}
+
+@font-face {
     font-family: "MyFont";
     src: url("fonts/AmericanCaptain-MdEY.otf") format("opentype");
-} */
-/* .web-title{
+}
+
+.web-title {
     font-family: "MyFont", Helvetica, sans-serif;
     font-size: 64px;
-} */
-/* .comic-cover-box {
+}
+
+.comic-cover-box {
     position: fixed;
     top: 20px;
     left: 20px;
-
     width: 180px;
-
     border: 2px solid black;
-
     background: white;
-
     color: black;
-
     font-family: "Archivo Black", sans-serif;
-
     z-index: 1000;
 }
-
 
 .comic-logo {
     width: 100%;
     height: 300px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow: hidden;
 }
 
 .comic-logo img {
     width: 85%;
     height: 85%;
-
     object-fit: contain;
-
     display: block;
 }
 
 .comic-info {
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     border-top: 2px solid black;
 }
 
 .comic-info-cell {
     min-height: 45px;
-
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     text-align: center;
 }
 
@@ -90,17 +87,27 @@
 }
 */
 
-canvas{
+
+/* ============================================================
+   GLOBAL STYLES
+============================================================ */
+
+canvas {
     position: absolute;
     top: 0;
     left: 0;
 }
 
-body{
+body {
     background-color: rgb(0, 0, 0);
     font-family: "Archivo Black", Arial, sans-serif;
     color: white;
 }
+
+
+/* ============================================================
+   BACKGROUND VIDEO
+============================================================ */
 
 #background-video {
     position: fixed;
@@ -115,7 +122,21 @@ body{
     z-index: -1;
 
     pointer-events: none;
+
+    opacity: 1;
+    visibility: visible;
 }
+
+body {
+    position: relative;
+    isolation: isolate;
+    background-color: #000;
+}
+
+
+/* ============================================================
+   MUSIC FEATURE BANNER
+============================================================ */
 
 #music-feature-banner {
     position: fixed !important;
@@ -156,8 +177,9 @@ body{
     opacity: 0.6;
 }
 
+
 /* ============================================================
-   108IGHT — PERFECT TOP BAR ALIGNMENT
+   PLAYLISTS — TOP BAR ALIGNMENT
 ============================================================ */
 
 #playlists-screen .playlist-topbar {
@@ -168,7 +190,8 @@ body{
     box-sizing: border-box;
 }
 
-/* Keep the back arrow anchored to the left */
+/* Back arrow */
+
 #playlists-screen .playlist-topbar-left {
     display: flex;
     align-items: center;
@@ -177,7 +200,8 @@ body{
     height: 100%;
 }
 
-/* Centre the Music title independently of the other items */
+/* Centre Music title */
+
 #playlists-screen .playlist-brand {
     position: absolute;
     left: 50%;
@@ -189,7 +213,8 @@ body{
     z-index: 1;
 }
 
-/* Keep status information anchored to the right */
+/* Right-side status */
+
 #playlists-screen .playlist-status {
     display: flex;
     align-items: center;
@@ -200,7 +225,8 @@ body{
     text-align: right;
 }
 
-/* Ensure the back arrow is vertically centred */
+/* Back arrow alignment */
+
 #playlists-screen .playlist-global-back {
     display: grid;
     place-items: center;
@@ -208,7 +234,13 @@ body{
     margin: 0;
 }
 
+
+/* ============================================================
+   PLAYLISTS — MOBILE
+============================================================ */
+
 @media (max-width: 650px) {
+
     #playlists-screen .playlist-topbar {
         padding-left: 12px;
         padding-right: 12px;
@@ -220,4 +252,136 @@ body{
         white-space: nowrap;
         text-overflow: ellipsis;
     }
+
+}
+
+#canvas1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* ============================================================
+   LOGIN — HOMEPAGE CANVAS INTERACTION
+============================================================ */
+
+
+/* ============================================================
+   108IGHT — LOGIN TRANSITION
+============================================================ */
+
+/* Keep the original homepage canvas above the video. */
+
+#canvas1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* ============================================================
+   LOGIN BACKGROUND
+============================================================ */
+
+#login-backdrop {
+    position: fixed;
+    inset: 0;
+
+    background: #1748C8;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 9000;
+
+    transition:
+        opacity 650ms ease,
+        visibility 650ms ease;
+
+    pointer-events: none;
+}
+
+body.login-active #login-backdrop {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================================
+   LOGIN CANVAS
+============================================================ */
+
+/* The real homepage barrel moves above the login background. */
+
+body.login-active #canvas1 {
+    z-index: 9001;
+    pointer-events: auto;
+}
+
+/* ============================================================
+   LOGIN SCREEN
+============================================================ */
+
+#login-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9002;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 650ms ease,
+        visibility 650ms ease;
+}
+
+body.login-active #login-screen {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Keep the login form above the barrel. */
+
+#login-screen .auth-container {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* ============================================================
+   LOGIN BANNER
+============================================================ */
+
+body.login-active #music-feature-banner {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ============================================================
+   HOMEPAGE INTERACTION
+============================================================ */
+
+body:not(.login-active) #canvas1 {
+    pointer-events: auto;
+}
+
+/* ============================================================
+   LOGIN BARREL — TOP LEFT
+============================================================ */
+
+body.login-active #canvas1 {
+    z-index: 9001;
+    pointer-events: none;
 }

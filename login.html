@@ -1,108 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>108ight — Login</title>
-
-    <link
-        rel="stylesheet"
-        href="auth.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>108IGHT — Login</title>
+    <link rel="stylesheet" href="styles/auth.css">
 </head>
 
+<body class="auth-transition-enter">
+    <div id="auth-transition"></div>
 
-<body data-auth-page="login">
+    <canvas id="auth-barrel-canvas"></canvas>
 
+    <main class="auth-container">
 
-    <main class="auth-page">
+        <h1>LOGIN</h1>
 
-        <section class="auth-box">
+        <form id="login-form">
 
-            <h1 class="auth-title">
-                Login
-            </h1>
-
-
-            <form
-                id="login-form"
-                class="auth-form"
+            <label for="email">Email</label>
+            <input
+                id="email"
+                type="email"
+                autocomplete="username"
+                required
             >
 
-                <label for="email">
-                    Email
-                </label>
+            <label for="password">Password</label>
+            <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            >
 
-                <input
-                    id="email"
-                    type="email"
-                    autocomplete="username"
-                    required
-                >
+            <a class="forgot-link" href="forgot-password.html">
+                Forgot your password?
+            </a>
 
+            <button type="submit">LOGIN</button>
 
-                <label for="password">
-                    Password
-                </label>
+        </form>
 
-                <input
-                    id="password"
-                    type="password"
-                    autocomplete="current-password"
-                    required
-                >
+        <div id="auth-message"></div>
 
+        <a class="signup-link" href="signup.html">
+            Create an account
+        </a>
 
-                <button
-                    class="auth-button"
-                    type="submit"
-                >
-                    Login
-                </button>
-
-            </form>
-
-
-            <div
-                id="auth-message"
-                class="auth-message"
-            ></div>
-
-
-            <div class="auth-links">
-
-                <a href="forgot-password.html">
-                    Forgot your password?
-                </a>
-
-                <a href="signup.html">
-                    Create an account
-                </a>
-
-                <a href="index.html">
-                    Back to 108ight
-                </a>
-
-            </div>
-
-        </section>
+        <a class="back-link" href="index.html" id="back-home">
+    Back to 108IGHT
+</a>
 
     </main>
 
-
+    <script src="scripts/auth-barrel.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script src="scripts/auth.js"></script>
 
+    <script>
+    document.body.classList.add("auth-transition-enter");
+</script>
 
+<script>
+
+document.getElementById("back-home").addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    document.body.classList.remove("auth-transition-enter");
+    document.body.classList.add("auth-transition-exit");
+
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 900);
+
+});
+
+</script>
 </body>
-
 </html>

@@ -856,3 +856,11 @@ window.addEventListener("popstate", () => {
 ============================================================ */
 
 initialiseGallery();
+
+/* ============================================================
+   GALLERY — BACK TO HOMEPAGE
+============================================================ */
+
+document.getElementById("gallery-back-button")?.addEventListener("click", () => {
+    window.location.href = "/108ight/";
+});

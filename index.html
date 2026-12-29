@@ -1,69 +1,94 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>108IGHT</title>
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap" rel="stylesheet"> -->
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>108IGHT</title>
+
+    <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mozilla+Headline:wght@200..700&display=swap" rel="stylesheet">
 
-    
-
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="styles/auth.css">
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="styles/playlists.css">
+
 </head>
 
 <body>
-    <!-- <h1 id="website-title">ANTBOOGER</h1> -->
-    <!-- <div class="comic-cover-box">
 
-    <div class="comic-logo">
-        <img src="images/point_back.png" alt="108ight">
-    </div>
+    <!-- TRANSITION OVERLAY -->
+    <div id="auth-transition"></div>
 
-    <div class="comic-info">
-
-        <div class="comic-info-cell">
-            <span class="comic-info-label">DATE</span>
-            <span class="comic-info-value">26/09/26</span>
-        </div>
-
-        <div class="comic-info-cell">
-            <span class="comic-info-label">PAGES</span>
-            <span class="comic-info-value">42</span>
-        </div>
-
-    </div> -->
-    
-    <video
-        id="background-video"
-        autoplay
-        muted
-        loop
-        playsinline
-    >
+    <!-- BACKGROUND VIDEO -->
+    <video id="background-video" autoplay muted loop playsinline>
         <source src="videos/video_background_1.mp4" type="video/mp4">
     </video>
-    
-    
 
+    <!-- ORIGINAL HOMEPAGE BARREL -->
     <canvas id="canvas1"></canvas>
-    <script src="scripts/barrel.js"> </script>
-    <script src="scripts/music_player.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="scripts/playlists.js"></script>
 
+    <!-- MUSIC FEATURE BANNER -->
     <div id="music-feature-banner">
-    <span>WANT YOUR MUSIC FEATURED IN THE NEXT MAGAZINE?</span>
+        <span>WANT YOUR MUSIC FEATURED IN THE NEXT MAGAZINE?</span>
+        <a href="mailto:example@email.com">EMAIL: example@email.com</a>
+    </div>
 
-    <a href="mailto:example@email.com">
-        EMAIL: example@email.com
-    </a>
-</div>
-</div>
-   
+    <!-- LOGIN BACKGROUND -->
+    <div id="login-backdrop"></div>
+
+    <!-- LOGIN INTERFACE -->
+    <section id="login-screen" aria-hidden="true">
+
+        <main class="auth-container">
+
+            <h1>LOGIN</h1>
+
+            <form id="login-form">
+
+                <label for="email">Email</label>
+                <input id="email" type="email" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+
+                <a class="forgot-link" href="forgot-password.html">
+                    Forgot your password?
+                </a>
+
+                <button type="submit">LOGIN</button>
+
+            </form>
+
+            <div id="auth-message"></div>
+
+            <a class="signup-link" href="signup.html">
+                Create an account
+            </a>
+
+            <button type="button" class="back-link" id="back-home">
+                Back to 108IGHT
+            </button>
+
+        </main>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="scripts/barrel.js"></script>
+    <script src="scripts/music_player.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="scripts/playlists.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/login-transition.js"></script>
+
 </body>
 </html>
