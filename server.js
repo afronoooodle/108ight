@@ -2,11 +2,24 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
+
+const PORT = process.env.PORT || 3000;
+const HOST = "0.0.0.0";
 
 const root = __dirname;
 
-// Homepage and playlists
+// ============================================================
+// HEALTH CHECK
+// ============================================================
+
+app.get("/health", (req, res) => {
+    res.status(200).send("108IGHT is running.");
+});
+
+// ============================================================
+// HOMEPAGE AND PLAYLISTS
+// ============================================================
+
 app.get([
     "/",
     "/108ight",
@@ -19,7 +32,10 @@ app.get([
     res.sendFile(path.join(root, "index.html"));
 });
 
-// Gallery
+// ============================================================
+// GALLERY
+// ============================================================
+
 app.get([
     "/gallery",
     "/gallery/",
@@ -31,7 +47,10 @@ app.get([
     res.sendFile(path.join(root, "gallery.html"));
 });
 
-// Authentication pages
+// ============================================================
+// AUTHENTICATION PAGES
+// ============================================================
+
 const pageRoutes = [
     "login",
     "signup",
@@ -53,16 +72,25 @@ pageRoutes.forEach(page => {
     });
 });
 
-// Static files
+// ============================================================
+// STATIC FILES
+// ============================================================
+
 app.use("/108ight", express.static(root));
 app.use(express.static(root));
 
+// ============================================================
 // 404
+// ============================================================
+
 app.use((req, res) => {
     res.status(404).send("108IGHT: Page not found.");
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`108IGHT is running at http://127.0.0.1:${PORT}/108ight/`);
+// ============================================================
+// START SERVER
+// ============================================================
+
+app.listen(PORT, HOST, () => {
+    console.log(`108IGHT is running on port ${PORT}`);
 });
