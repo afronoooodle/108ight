@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <title>108IGHT — Shop</title>
+    <link rel="stylesheet" href="styles/shop.css">
+    <script src="scripts/shop.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a href="./" class="logo">108IGHT</a>
+
+        <nav class="navigation">
+            <a href="#shop" class="active">SHOP</a>
+            <a href="#shop" data-filter-link="digital">DIGITAL</a>
+            <a href="#shop" data-filter-link="physical">PRINT</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="account-button" type="button">ACCOUNT</button>
+            <button class="bag-button" id="bag-button" type="button">
+                BAG (<span id="bag-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main id="shop">
+        <section class="catalogue">
+            <div class="catalogue-heading">
+                <h1>PUBLICATIONS</h1>
+                <div class="filters">
+                    <button class="filter-button active" data-filter="all" type="button">ALL</button>
+                    <button class="filter-button" data-filter="digital" type="button">DIGITAL</button>
+                    <button class="filter-button" data-filter="physical" type="button">PRINT</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card" data-product="issue-001">
+                    <div class="cover cover-one">
+                        <span class="cover-logo">108IGHT</span>
+                        <span class="cover-number">ISSUE 001</span>
+                        <span class="cover-art cover-art-one"></span>
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <h2>108IGHT — ISSUE 001</h2>
+                            <p>Digital / Print</p>
+                        </div>
+                        <span class="price">PRICE TBC</span>
+                    </div>
+                    <div class="product-actions">
+                        <select class="format-select" aria-label="Choose format for Issue 001">
+                            <option value="digital">Digital</option>
+                            <option value="physical">Physical</option>
+                        </select>
+                        <button class="add-button" type="button" data-add="issue-001">ADD TO BAG</button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-product="issue-002">
+                    <div class="cover cover-two">
+                        <span class="cover-logo">108IGHT</span>
+                        <span class="cover-number">ISSUE 002</span>
+                        <span class="cover-art cover-art-two"></span>
+                    </div>
+                    <div class="product-details">
+                        <div>
+                            <h2>108IGHT — ISSUE 002</h2>
+                            <p>Digital / Print</p>
+                        </div>
+                        <span class="price">PRICE TBC</span>
+                    </div>
+                    <div class="product-actions">
+                        <select class="format-select" aria-label="Choose format for Issue 002">
+                            <option value="digital">Digital</option>
+                            <option value="physical">Physical</option>
+                        </select>
+                        <button class="add-button" type="button" data-add="issue-002">ADD TO BAG</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>108IGHT</span>
+        <span>INDEPENDENT MUSIC &amp; CULTURE</span>
+        <span>© 108IGHT</span>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
+        <div class="drawer-heading">
+            <h2>YOUR BAG</h2>
+            <button id="close-bag" type="button" aria-label="Close bag">×</button>
+        </div>
+        <div class="bag-items" id="bag-items">
+            <p class="empty-bag">YOUR BAG IS EMPTY.</p>
+        </div>
+        <div class="drawer-footer">
+            <p>Prices and checkout will be available soon.</p>
+            <button class="checkout-button" type="button" disabled>CHECKOUT</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

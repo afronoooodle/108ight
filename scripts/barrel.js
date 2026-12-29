@@ -367,17 +367,47 @@ function barrelY() {
 
 function openBarrel() {
 
+    // Restore the barrel's normal state.
     selected = false;
-
     selectedIndex = -1;
 
-    barrelTargetX =
-        BARREL_OPEN_X();
+    barrelTargetX = BARREL_OPEN_X();
+    barrelTargetY = BARREL_OPEN_Y();
 
-    barrelTargetY =
-        BARREL_OPEN_Y();
+    // Reset interaction and movement.
+    dragging = false;
+    snapping = false;
+    clickedSnap = false;
+    velocity = 0;
+
+    manuallyControlled = false;
+    autoRotationActive = AUTO_ROTATION_ENABLED;
 
 }
+
+// ============================================================
+// RESTORE BARREL WHEN LEAVING PLAYLISTS
+// ============================================================
+
+const playlistScreenObserver = new MutationObserver(() => {
+
+    if (
+        !document.body.classList.contains("playlists-active")
+    ) {
+
+        openBarrel();
+
+    }
+
+});
+
+playlistScreenObserver.observe(
+    document.body,
+    {
+        attributes: true,
+        attributeFilter: ["class"]
+    }
+);
 
 
 function closeBarrel() {
@@ -2017,6 +2047,17 @@ canvas.addEventListener(
             if (LABELS[index] === "GALLERY") {
 
                 window.location.href = "gallery.html";
+
+                return;
+
+            }
+
+
+            if (LABELS[index] === "PLAYLISTS") {
+
+                if (window.open108ightPlaylists) {
+                    window.open108ightPlaylists();
+                }
 
                 return;
 

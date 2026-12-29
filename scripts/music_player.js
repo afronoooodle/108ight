@@ -140,6 +140,9 @@ const SEEK_CURSOR = "ew-resize";
 const audio = new Audio(MUSIC_FILE);
 audio.preload = "metadata";
 
+// Shared audio instance used by the playlists app.
+window.__108IGHT_AUDIO__ = audio;
+
 
 // ============================================================
 // CREATE PLAYER
@@ -401,6 +404,28 @@ const playButton = document.getElementById("music-play");
 const playIcon = document.getElementById("music-play-icon");
 const musicText = document.getElementById("music-text");
 const musicTime = document.getElementById("music-time");
+
+// Allow the playlists app to change tracks using this same player.
+window.set108ightTrack = function (source, title, autoplay = false) {
+    const resolvedSource = new URL(source, document.baseURI).href;
+
+    if (audio.src !== resolvedSource) {
+        audio.src = resolvedSource;
+        audio.load();
+    }
+
+    musicText.textContent = title;
+    musicTime.textContent = "♪";
+    musicTime.classList.remove("remaining");
+
+    player.style.setProperty("--progress-width", "0px");
+
+    if (autoplay) {
+        audio.play().catch(error => {
+            console.error("Could not play selected track:", error);
+        });
+    }
+};
 
 let seeking = false;
 
