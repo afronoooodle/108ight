@@ -155,7 +155,7 @@
     }
 
     function getTrackSource(filename) {
-        return `/music/${encodeURIComponent(filename)}`;
+        return `/108ight/assets/music/${encodeURIComponent(filename)}`;
     }
 
     function getPlaylistById(id) {

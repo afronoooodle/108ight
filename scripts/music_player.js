@@ -11,7 +11,7 @@
 // Music
 // --------------------
 
-const MUSIC_FILE = "music/ANTBOOGER - DELIVERY GUY (PROD.glinkli).mp3";
+const MUSIC_FILE = "/108ight/assets/music/ANTBOOGER - DELIVERY GUY (PROD.glinkli).mp3";
 const MUSIC_NAME = "ANTBOOGER - DELIVERY GUY (PROD.glinkli).mp3";
 
 

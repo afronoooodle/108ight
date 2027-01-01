@@ -58,7 +58,7 @@ const AUTO_ROTATION_SPEED = 0.0015;
 
 // IMAGES
 
-const IMAGE_FOLDER = "mag_icons";
+const IMAGE_FOLDER = "/108ight/assets/icons";
 const IMAGE_PREFIX = "icon";
 const IMAGE_EXTENSION = ".webp";
 

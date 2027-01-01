@@ -29,7 +29,23 @@ app.get([
     "/108ight/playlists",
     "/108ight/playlists/"
 ], (req, res) => {
-    res.sendFile(path.join(root, "index.html"));
+    res.sendFile(path.join(root, "pages", "index.html"));
+});
+
+
+// ============================================================
+// E-SHOP
+// ============================================================
+
+app.get([
+    "/eshop",
+    "/eshop/",
+    "/eshop.html",
+    "/108ight/eshop",
+    "/108ight/eshop/",
+    "/108ight/eshop.html"
+], (req, res) => {
+    res.sendFile(path.join(root, "pages", "eshop.html"));
 });
 
 // ============================================================
@@ -44,7 +60,7 @@ app.get([
     "/108ight/gallery/",
     "/108ight/gallery.html"
 ], (req, res) => {
-    res.sendFile(path.join(root, "gallery.html"));
+    res.sendFile(path.join(root, "pages", "gallery.html"));
 });
 
 // ============================================================
@@ -68,7 +84,7 @@ pageRoutes.forEach(page => {
         `/108ight/${page}/`,
         `/108ight/${page}.html`
     ], (req, res) => {
-        res.sendFile(path.join(root, `${page}.html`));
+        res.sendFile(path.join(root, "pages", `${page}.html`));
     });
 });
 

@@ -24,7 +24,7 @@ let galleryTransitionStarted = false;
    PRELOAD GALLERY DATA
 ============================================================ */
 
-const galleryDataPromise = fetch("/108ight/gallery/gallery.json", { cache: "no-cache" })
+const galleryDataPromise = fetch("/108ight/assets/gallery/gallery.json", { cache: "no-cache" })
     .then(response => {
         if (!response.ok) {
             throw new Error("Could not load gallery.json");
@@ -245,7 +245,7 @@ async function initialiseGallery() {
             <div class="gallery-load-error">
                 <strong>GALLERY COULD NOT LOAD</strong>
                 <span>${String(error.message || error)}</span>
-                <span>Check that gallery/gallery.json is available under /108ight/.</span>
+                <span>Check that assets/gallery/gallery.json is available under /108ight/.</span>
             </div>
         `;
 
